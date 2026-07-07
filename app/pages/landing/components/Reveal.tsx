@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
 import styles from './Reveal.module.css';
 
-function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
+function useReveal() {
+  const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -26,30 +26,31 @@ function useReveal<T extends HTMLElement>() {
   return { ref, visible };
 }
 
-type RevealProps<T extends ElementType = 'div'> = {
+type RevealProps = {
   children: ReactNode;
-  as?: T;
+  as?: ElementType;
   className?: string;
   delay?: number;
-} & ComponentPropsWithoutRef<T>;
+} & ComponentPropsWithoutRef<any>;
 
-export default function Reveal<T extends ElementType = 'div'>({
+export default function Reveal({
   children,
   as: Tag = 'div',
   className = '',
   delay = 0,
   ...props
-}: RevealProps<T>) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+}: RevealProps) {
+  const { ref, visible } = useReveal();
+  const TagComponent = Tag as any;
 
   return (
-    <Tag
+    <TagComponent
       ref={ref}
       className={`${styles.reveal} ${visible ? styles.revealVisible : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
       {...props}
     >
       {children}
-    </Tag>
+    </TagComponent>
   );
 }

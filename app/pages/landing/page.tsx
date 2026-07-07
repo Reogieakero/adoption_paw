@@ -16,7 +16,6 @@ export default function Page() {
   const heroArchRef = useRef<HTMLDivElement | null>(null);
   const featureRef = useRef<HTMLDivElement | null>(null);
   const statRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,22 +48,31 @@ export default function Page() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollTrack = (dir: 1 | -1) => {
-    trackRef.current?.scrollBy({ left: dir * 240, behavior: 'smooth' });
-  };
-
-  const products = [
-    { name: 'Trazodone (Rx)', price: '$0.12 / tablet' },
-    { name: 'Douxo S3 PYO Mousse', price: '$28.12' },
-    { name: 'Fluoxetine (Rx)', price: '$0.13 / tablet' },
-    { name: 'Douxo S3 PYO Shampoo', price: '$38.91' },
-    { name: 'Gabapentin (Rx)', price: '$0.18 / tablet' },
-  ];
-
   const plans = [
-    { key: 'anxiety' as const, name: "Loosen the leash — Anxiety plan", tag: 'Pacing · Hiding · Panting' },
-    { key: 'allergy' as const, name: 'Clear skin, calm coat — Allergy plan', tag: 'Itching · Redness · Hot spots' },
-    { key: 'mobility' as const, name: 'Keep them moving — Mobility plan', tag: 'Stiffness · Slow to rise' },
+    {
+      key: 'anxiety' as const,
+      name: "Loosen the leash — Anxiety plan",
+      tag: 'Pacing · Hiding · Panting',
+      image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80',
+      description: 'Support anxious pets with calm routines, soothing spaces, and behaviors that help them relax.',
+      href: '/plans/anxiety',
+    },
+    {
+      key: 'allergy' as const,
+      name: 'Clear skin, calm coat — Allergy plan',
+      tag: 'Itching · Redness · Hot spots',
+      image: 'https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1200&q=80',
+      description: 'Manage seasonal and food allergies with gentle care, hypoallergenic routines, and comfort tips.',
+      href: '/plans/allergy',
+    },
+    {
+      key: 'mobility' as const,
+      name: 'Keep them moving — Mobility plan',
+      tag: 'Stiffness · Slow to rise',
+      image: 'https://images.unsplash.com/photo-1557180295-76eee20ae8d6?auto=format&fit=crop&w=1200&q=80',
+      description: 'Build strength and flexibility through gentle support, joint care, and activity guidance.',
+      href: '/plans/mobility',
+    },
   ];
 
   return (
@@ -77,7 +85,7 @@ export default function Page() {
         statRef={statRef}
       />
       <ProcessSection />
-      <ProductsSection products={products} scrollTrack={scrollTrack} trackRef={trackRef} />
+      <ProductsSection />
       <PlansSection plans={plans} />
       <CtaSection />
       <Footer />

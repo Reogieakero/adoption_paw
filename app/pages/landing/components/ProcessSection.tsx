@@ -11,7 +11,6 @@ const steps = [
 ];
 
 export default function ProcessSection() {
-  // Track mouse position over the items to make the glow dynamic
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
