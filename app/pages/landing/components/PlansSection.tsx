@@ -34,20 +34,16 @@ function ArrowIcon() {
 export default function PlansSection({ plans }: PlansSectionProps) {
   return (
     <section id="plans" className={styles.section}>
-      <Reveal className={styles.sectionHead}>
-        <span className={styles.sectionEyebrow}>Customized care</span>
-        <h2 className={styles.sectionTitle}>Built around what your pet is feeling</h2>
-        <p className={styles.sectionSub}>
-          Short, practical courses that walk you through recognizing symptoms
-          and caring for your pet at each stage.
-        </p>
-      </Reveal>
       <div className={styles.plansGrid}>
         {plans.map((p, i) => (
-          <Reveal key={p.key} delay={i * 90}>
+          <Reveal
+            key={p.key}
+            delay={i * 90}
+            className={i === 0 ? styles.largeCard : styles.smallCard}
+          >
             <a
               href={p.href}
-              className={`${styles.planCard} ${i === 0 ? styles.largeCard : styles.smallCard}`}
+              className={styles.planCard}
               aria-label={`Start the ${p.name} course`}
             >
               <Image

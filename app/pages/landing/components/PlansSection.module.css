@@ -1,13 +1,14 @@
 .section {
-  max-width: 1180px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(64px, 9vw, 110px) clamp(20px, 6vw, 64px);
+  /* Changed clamp top value from 64px/110px down to a small flat 24px layout space */
+  padding: 24px 16px clamp(64px, 9vw, 110px); 
   position: relative;
 }
 
 .sectionHead {
-  max-width: 620px;
-  margin: 0 auto 52px;
+  max-width: 560px;
+  margin: 40px auto 0;
   text-align: center;
 }
 
@@ -39,7 +40,7 @@
 
 .plansGrid {
   display: grid;
-  gap: 24px;
+  gap: 16px;
   grid-template-columns: minmax(320px, 2fr) minmax(300px, 1fr);
   grid-template-rows: auto auto;
 }
@@ -47,10 +48,12 @@
 .largeCard {
   grid-row: 1 / span 2;
   min-height: 760px;
+  display: flex;
 }
 
 .smallCard {
   min-height: 340px;
+  display: flex;
 }
 
 /* ---- Card (whole card is a clickable link) ---- */
@@ -58,10 +61,12 @@
 .planCard {
   position: relative;
   display: flex;
-  border-radius: 26px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--navy);
-  min-height: 320px;
+  width: 100%;
+  height: 100%;
+  flex: 1;
   flex-direction: column;
   justify-content: flex-end;
   padding: 26px 24px;
@@ -175,4 +180,22 @@
 
 .planCard:hover .planButton {
   background: var(--white);
+}
+
+@media (max-width: 720px) {
+  .sectionHead {
+    margin: 32px 0 0;
+    text-align: center;
+    max-width: none;
+  }
+
+  .plansGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .largeCard {
+    grid-row: auto;
+    min-height: 420px;
+  }
 }
