@@ -2,6 +2,7 @@
 
 import styles from './CtaSection.module.css';
 import Reveal from './Reveal';
+import Button from '../../../components/ui/Button';
 
 export default function CtaSection() {
   return (
@@ -20,7 +21,7 @@ export default function CtaSection() {
             <span>Easy adoption support</span>
           </div>
 
-          <button className={styles.ctaButton}>Start your adoption journey</button>
+          <Button variant="solid">Start your adoption journey</Button>
         </Reveal>
 
         {/* Right Panel: Stray Report Card Component */}
@@ -30,7 +31,7 @@ export default function CtaSection() {
             <p className={styles.reportText}>
               Help us keep local dogs and cats safe. Drop a location report with notes on their condition so field volunteers can step in quickly.
             </p>
-            <button className={styles.reportButton}>Report a Stray</button>
+            <Button variant="outline">Report a Stray</Button>
           </div>
         </Reveal>
 

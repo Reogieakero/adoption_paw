@@ -70,26 +70,7 @@
   color: var(--navy-12);
 }
 
-.ctaButton {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--white);
-  background: var(--ocean);
-  padding: 14px 32px;
-  border-radius: 100px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.18);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.ctaButton:hover {
-  transform: translateY(-2px);
-  background: var(--navy);
-}
+/* .ctaButton removed — now Button variant="solid" (see components/ui/Button.module.css) */
 
 /* Right Panel: Report Card */
 .rightPanel {
@@ -139,27 +120,7 @@
   margin-bottom: 24px;
 }
 
-.reportButton {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #E0532B;
-  background: transparent;
-  border: 2px solid #E0532B;
-  padding: 12px 28px;
-  border-radius: 100px;
-  width: 100%;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.reportButton:hover {
-  background: #E0532B;
-  color: var(--white);
-  transform: translateY(-1px);
-}
+/* .reportButton removed — now Button variant="outline" (see components/ui/Button.module.css) */
 
 .dividerSvg {
   width: 100%;

@@ -7,7 +7,6 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.footerGrid}>
         
-        {/* Brand Profile Panel */}
         <div className={styles.brandCol}>
           <div className={styles.brandLogo}>spot.</div>
           <p className={styles.brandDesc}>
@@ -15,7 +14,7 @@ export default function Footer() {
           </p>
           <div className={styles.socials}>
             {['f', 't', 'in', 'i'].map((icon, i) => (
-              <a key={i} href="#" className={styles.socialIcon}>{icon}</a>
+              <a key={i} href="#" className={styles.socialIcon} aria-label={`Follow us on ${icon}`}>{icon}</a>
             ))}
           </div>
         </div>
@@ -40,28 +39,26 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Directory Column 3: Contact */}
         <div>
           <h4 className={styles.navColTitle}>Reach Us</h4>
           <address className={styles.addressBlock}>
             <div>
               <span className={styles.addressLabel}>Support</span>
-              help@pawconnect.com
+              <span className={styles.addressValue}>help@pawconnect.com</span>
             </div>
             <div>
               <span className={styles.addressLabel}>Phone</span>
-              +1 (800) 555-1234
+              <span className={styles.addressValue}>+1 (800) 555-1234</span>
             </div>
             <div>
               <span className={styles.addressLabel}>Location</span>
-              123 Pet Lane, Happy City
+              <span className={styles.addressValue}>123 Pet Lane, Happy City</span>
             </div>
           </address>
         </div>
 
       </div>
 
-      {/* Legal Utilities Bar */}
       <div className={styles.bottomStrip}>
         <div>
           © {new Date().getFullYear()} PawConnect. All Rights Reserved.
